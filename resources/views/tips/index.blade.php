@@ -5,10 +5,10 @@
             <p class="mt-2 text-muted">Panduan gaya hidup dan pola makan sesuai kondisi tekanan darah Anda.</p>
         </div>
 
-        @if(auth()->user()->isAdmin())
+        @if(auth()->user()->isNakes())
             <a href="{{ route('admin.tips.index') }}"
                class="rounded-xl bg-cuff px-5 py-3 font-semibold text-white">
-                Kelola Tips (Admin)
+                Kelola Tips
             </a>
         @endif
     </div>

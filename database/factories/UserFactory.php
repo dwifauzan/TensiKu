@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -32,6 +33,22 @@ class UserFactory extends Factory
             'is_active' => true,
             'remember_token' => Str::random(10),
         ];
+    }
+
+    /**
+     * Indicate that the user is a patient (pengguna role).
+     */
+    public function pasien(): static
+    {
+        return $this->for(Role::factory(), 'role');
+    }
+
+    /**
+     * Indicate that the user is a health worker (nakes role).
+     */
+    public function nakes(): static
+    {
+        return $this->for(Role::factory()->nakes(), 'role');
     }
 
     /**

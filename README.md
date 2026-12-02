@@ -13,14 +13,14 @@ Sudah tersedia:
 - Register, login, dan logout
 - Profil pengguna di navbar (dropdown)
 - Skema database untuk role, users, pengukuran, tips, dan obat
-- Dashboard (masih berisi sapaan saja)
+- Dashboard dengan obat hari ini
+- Tambah, edit, dan hapus pengukuran dengan status otomatis, plus riwayatnya (`/pengukuran`)
+- Tips kesehatan
+- Catatan obat
 
 Rencana berikutnya:
 
-- Tambah, edit, dan hapus pengukuran dengan status otomatis
-- Riwayat pengukuran dan grafik tren
-- Tips kesehatan
-- Catatan obat
+- Grafik tren pengukuran
 
 ### Autentikasi
 
@@ -132,11 +132,16 @@ composer run dev
 
 Buka `http://localhost:8000` di browser.
 
-Seeder membuat role `admin` dan `pengguna`, serta satu akun contoh:
+Seeder membuat role `nakes` (tenaga kesehatan: perawat/bidan) dan `pengguna` (pasien), serta akun contoh:
 
-| Email | Password |
-| --- | --- |
-| `test@example.com` | `password` |
+| Email | Password | Role |
+| --- | --- | --- |
+| `test@example.com` | `password` | pengguna |
+| `budi@example.com` | `password` | pengguna |
+| `nakes@example.com` | `password123` | nakes |
+
+Hanya `nakes` yang bisa menambah, mengubah, dan menghapus pengukuran serta obat pasien.
+Pasien hanya bisa melihat data miliknya sendiri.
 
 ## Testing
 

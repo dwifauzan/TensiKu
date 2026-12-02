@@ -30,7 +30,7 @@
         <dl class="mx-4 space-y-1.5 border-t border-line py-3 text-sm">
             <div class="flex justify-between gap-4">
                 <dt class="text-muted">Peran</dt>
-                <dd class="font-semibold">{{ str($user->role?->nama_role ?? '-')->ucfirst() }}</dd>
+                <dd class="font-semibold">{{ $user->role?->label() ?? '-' }}</dd>
             </div>
             <div class="flex justify-between gap-4">
                 <dt class="text-muted">Terdaftar sejak</dt>

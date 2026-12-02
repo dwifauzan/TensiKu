@@ -3,17 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Obat;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ObatController extends Controller
 {
     // Menampilkan daftar obat
     public function index()
     {
-        $obat = auth()->user()
-            ->obat()
-            ->latest()
-            ->get();
+        $obat = auth()->user()->isNakes()
+            ? Obat::with('pengguna')->latest()->get()
+            : auth()->user()->obat()->latest()->get();
 
         return view('obat.index', compact('obat'));
     }
@@ -21,13 +22,18 @@ class ObatController extends Controller
     // Menampilkan form tambah obat
     public function create()
     {
-        return view('obat.create');
+        abort_unless(auth()->user()->isNakes(), 403);
+
+        return view('obat.create', ['pasien' => User::pasien()->orderBy('nama')->get()]);
     }
 
     // Menyimpan obat baru
     public function store(Request $request)
     {
+        abort_unless(auth()->user()->isNakes(), 403);
+
         $data = $request->validate([
+            'pengguna_id' => ['required', Rule::in(User::pasien()->pluck('id'))],
             'nama_obat' => 'required|string|max:255',
             'dosis' => 'required|string|max:100',
             'aturan_pakai' => 'required|string|max:100',
@@ -40,7 +46,7 @@ class ObatController extends Controller
 
         $data['aktif'] = true;
 
-        auth()->user()->obat()->create($data);
+        Obat::create($data);
 
         return redirect()->route('obat.index')
             ->with('success', 'Catatan obat berhasil ditambahkan.');
@@ -49,17 +55,21 @@ class ObatController extends Controller
     // Menampilkan form edit
     public function edit(Obat $obat)
     {
-        abort_unless($obat->pengguna_id === auth()->id(), 403);
+        abort_unless(auth()->user()->isNakes(), 403);
 
-        return view('obat.edit', compact('obat'));
+        return view('obat.edit', [
+            'obat' => $obat,
+            'pasien' => User::pasien()->orderBy('nama')->get(),
+        ]);
     }
 
     // Memperbarui obat
     public function update(Request $request, Obat $obat)
     {
-        abort_unless($obat->pengguna_id === auth()->id(), 403);
+        abort_unless(auth()->user()->isNakes(), 403);
 
         $data = $request->validate([
+            'pengguna_id' => ['required', Rule::in(User::pasien()->pluck('id'))],
             'nama_obat' => 'required|string|max:255',
             'dosis' => 'required|string|max:100',
             'aturan_pakai' => 'required|string|max:100',
@@ -79,7 +89,7 @@ class ObatController extends Controller
     // Menandai obat selesai
     public function selesai(Obat $obat)
     {
-        abort_unless($obat->pengguna_id === auth()->id(), 403);
+        abort_unless(auth()->user()->isNakes(), 403);
 
         $obat->update([
             'aktif' => false,
@@ -91,7 +101,7 @@ class ObatController extends Controller
     // Menghapus catatan obat
     public function destroy(Obat $obat)
     {
-        abort_unless($obat->pengguna_id === auth()->id(), 403);
+        abort_unless(auth()->user()->isNakes(), 403);
 
         $obat->delete();
 

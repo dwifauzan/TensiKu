@@ -4,16 +4,19 @@ use App\Http\Controllers\Admin\TipController as AdminTipController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ObatController;
+use App\Http\Controllers\PengukuranController;
 use App\Http\Controllers\TipController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
-Route::get('register', [RegisteredUserController::class, 'create'])->name('register');
-Route::post('register', [RegisteredUserController::class, 'store'])->middleware('throttle:6,1');
+Route::middleware('guest')->group(function () {
+    Route::get('register', [RegisteredUserController::class, 'create'])->name('register');
+    Route::post('register', [RegisteredUserController::class, 'store'])->middleware('throttle:6,1');
 
-Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
-Route::post('login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:login');
+    Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:login');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('dashboard', function () {
@@ -30,6 +33,8 @@ Route::middleware('auth')->group(function () {
 
         return view('dashboard', compact('obatHariIni'));
     })->name('dashboard');
+
+    Route::resource('pengukuran', PengukuranController::class)->except(['show']);
 
     Route::resource('obat', ObatController::class)->except(['show']);
 

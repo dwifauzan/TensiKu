@@ -19,16 +19,16 @@ class TipPolicy
 
     public function create(User $user): bool
     {
-        return $user->isAdmin();
+        return $user->isNakes();
     }
 
     public function update(User $user, Tip $tip): bool
     {
-        return $user->isAdmin();
+        return $user->isNakes();
     }
 
     public function delete(User $user, Tip $tip): bool
     {
-        return $user->isAdmin();
+        return $user->isNakes();
     }
 }

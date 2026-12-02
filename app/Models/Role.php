@@ -22,9 +22,14 @@ class Role extends Model
     public const string Pengguna = 'pengguna';
 
     /**
-     * Role name for administrators.
+     * Role name for health workers (perawat/bidan) who record patient data.
      */
-    public const string Admin = 'admin';
+    public const string Nakes = 'nakes';
+
+    public function label(): string
+    {
+        return $this->nama_role === self::Nakes ? 'Tenaga Kesehatan' : str($this->nama_role)->ucfirst();
+    }
 
     /**
      * @return HasMany<User, $this>

@@ -11,7 +11,7 @@ class TipController extends Controller
 {
     public function index()
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isNakes(), 403);
 
         $tips = Tip::with('pembuat')->latest()->paginate(10);
 
@@ -20,7 +20,7 @@ class TipController extends Controller
 
     public function create()
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isNakes(), 403);
 
         return view('admin.tips.create', [
             'daftarKategori' => Tip::KATEGORI,
@@ -29,7 +29,7 @@ class TipController extends Controller
 
     public function store(Request $request)
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isNakes(), 403);
 
         $data = $request->validate([
             'judul' => 'required|string|max:255',
@@ -52,7 +52,7 @@ class TipController extends Controller
 
     public function edit(Tip $tip)
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isNakes(), 403);
 
         return view('admin.tips.edit', [
             'tip' => $tip,
@@ -62,7 +62,7 @@ class TipController extends Controller
 
     public function update(Request $request, Tip $tip)
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isNakes(), 403);
 
         $data = $request->validate([
             'judul' => 'required|string|max:255',
@@ -86,7 +86,7 @@ class TipController extends Controller
 
     public function destroy(Tip $tip)
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isNakes(), 403);
 
         if ($tip->gambar) {
             Storage::disk('public')->delete($tip->gambar);

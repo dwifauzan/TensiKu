@@ -23,12 +23,12 @@ class RoleFactory extends Factory
     }
 
     /**
-     * Indicate that the role is the administrator role.
+     * Indicate that the role is the health worker role.
      */
-    public function admin(): static
+    public function nakes(): static
     {
         return $this->state(fn (array $attributes) => [
-            'nama_role' => Role::Admin,
+            'nama_role' => Role::Nakes,
         ]);
     }
 }

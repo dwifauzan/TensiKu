@@ -13,7 +13,7 @@
         <h1 class="mt-3 text-2xl font-bold md:text-3xl">{{ $tip->judul }}</h1>
 
         <p class="mt-2 text-sm text-muted">
-            Ditulis oleh {{ $tip->pembuat?->nama ?? 'Admin TensiKu' }} &bull; {{ $tip->created_at->format('d F Y') }}
+            Ditulis oleh {{ $tip->pembuat?->nama ?? 'Tim TensiKu' }} &bull; {{ $tip->created_at->format('d F Y') }}
         </p>
 
         @if($tip->gambar)

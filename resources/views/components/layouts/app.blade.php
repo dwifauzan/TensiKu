@@ -7,6 +7,17 @@
                 <x-brand class="self-center" />
 
                 <a
+                    href="{{ route('pengukuran.index') }}"
+                    @class([
+                        'flex items-center border-b-2 pt-0.5 text-sm font-semibold transition-colors',
+                        'border-cuff text-ink' => request()->routeIs('pengukuran.*'),
+                        'border-transparent text-muted hover:text-ink' => ! request()->routeIs('pengukuran.*'),
+                    ])
+                >
+                    Pengukuran
+                </a>
+
+                <a
                     href="{{ route('obat.index') }}"
                     @class([
                         'flex items-center border-b-2 pt-0.5 text-sm font-semibold transition-colors',

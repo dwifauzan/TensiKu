@@ -54,13 +54,8 @@
                     </p>
 
                     <p class="mt-2 text-sm text-muted">
-                        Tambahkan catatan obat untuk melihatnya di sini.
+                        Obat akan muncul di sini setelah ditambahkan tenaga kesehatan.
                     </p>
-
-                    <a href="{{ route('obat.create') }}"
-                       class="mt-4 inline-block rounded-xl bg-cuff px-5 py-3 text-sm font-semibold text-white">
-                        + Tambah Obat
-                    </a>
                 </div>
             @endforelse
         </div>

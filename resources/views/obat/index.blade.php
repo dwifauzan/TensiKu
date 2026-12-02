@@ -3,13 +3,15 @@
     <div class="flex justify-between items-center">
         <div>
             <h1 class="text-3xl font-bold">Catatan Obat</h1>
-            <p class="mt-2 text-muted">Kelola catatan obatmu.</p>
+            <p class="mt-2 text-muted">{{ auth()->user()->isNakes() ? 'Kelola catatan obat pasien.' : 'Obat dari tenaga kesehatan untukmu.' }}</p>
         </div>
 
-        <a href="{{ route('obat.create') }}"
-           class="rounded-xl bg-cuff px-5 py-3 text-white font-semibold">
-            + Tambah Obat
-        </a>
+        @if(auth()->user()->isNakes())
+            <a href="{{ route('obat.create') }}"
+               class="rounded-xl bg-cuff px-5 py-3 text-white font-semibold">
+                + Tambah Obat
+            </a>
+        @endif
     </div>
 
     @if(session('success'))
@@ -41,6 +43,9 @@
             <div class="flex justify-between">
                 <div>
                     <h3 class="text-lg font-bold">{{ $item->nama_obat }}</h3>
+                    @if(auth()->user()->isNakes())
+                        <p class="text-sm font-semibold">Pasien: {{ $item->pengguna->nama }}</p>
+                    @endif
                     <p class="text-sm text-muted">Dosis: {{ $item->dosis }}</p>
                     <p class="text-sm text-muted">Aturan pakai: {{ $item->aturan_pakai }}</p>
                     <p class="text-sm text-muted">Frekuensi: {{ $item->frekuensi }}</p>
@@ -62,6 +67,7 @@
                 </span>
             </div>
 
+            @if(auth()->user()->isNakes())
             <div class="mt-4 flex flex-wrap gap-2">
                 <a href="{{ route('obat.edit', $item) }}"
                    class="rounded-lg bg-blue-100 px-4 py-2 text-blue-700">
@@ -87,10 +93,11 @@
                     </button>
                 </form>
             </div>
+            @endif
         </div>
     @empty
         <div class="rounded-xl border border-line bg-white p-8 text-center">
-            Belum ada catatan obat. Silakan tambahkan obat.
+            {{ auth()->user()->isNakes() ? 'Belum ada catatan obat. Silakan tambahkan obat.' : 'Belum ada catatan obat dari tenaga kesehatan.' }}
         </div>
     @endforelse
 </x-layouts.app>

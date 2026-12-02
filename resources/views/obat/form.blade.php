@@ -4,6 +4,8 @@
     $tanggalSelesai = old('tanggal_selesai', isset($obat) ? $obat->tanggal_selesai?->format('Y-m-d') : '');
 @endphp
 
+<x-pasien-select :pasien="$pasien" :selected="$obat->pengguna_id ?? null" />
+
 @foreach([
     'nama_obat' => ['Nama Obat', 'Amlodipine', 'Tulis nama sesuai kemasan atau resep.'],
     'dosis' => ['Dosis', '5 mg atau 1 tablet', 'Jumlah obat untuk sekali minum.'],
