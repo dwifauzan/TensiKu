@@ -33,7 +33,7 @@ class TipController extends Controller
 
         $data = $request->validate([
             'judul' => 'required|string|max:255',
-            'kategori' => 'nullable|in:normal,meningkat,hipertensi_1,hipertensi_2',
+            'kategori' => 'nullable|in:hipotensi,normal,meningkat,hipertensi_1,hipertensi_2',
             'isi' => 'required|string',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
@@ -66,7 +66,7 @@ class TipController extends Controller
 
         $data = $request->validate([
             'judul' => 'required|string|max:255',
-            'kategori' => 'nullable|in:normal,meningkat,hipertensi_1,hipertensi_2',
+            'kategori' => 'nullable|in:hipotensi,normal,meningkat,hipertensi_1,hipertensi_2',
             'isi' => 'required|string',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);

@@ -19,6 +19,7 @@ class Tip extends Model
     ];
 
     public const KATEGORI = [
+        'hipotensi' => 'Hipotensi',
         'normal' => 'Normal',
         'meningkat' => 'Meningkat (Pra-Hipertensi)',
         'hipertensi_1' => 'Hipertensi Tingkat 1',

@@ -54,6 +54,11 @@ class User extends Authenticatable
             ->implode('');
     }
 
+    public function pengukuran(): HasMany
+    {
+        return $this->hasMany(Pengukuran::class, 'pengguna_id');
+    }
+
     public function obat(): HasMany
     {
         return $this->hasMany(Obat::class, 'pengguna_id');

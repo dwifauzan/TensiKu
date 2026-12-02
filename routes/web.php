@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\TipController as AdminTipController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ObatController;
+use App\Http\Controllers\PengukuranController;
 use App\Http\Controllers\TipController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +18,7 @@ Route::post('login', [AuthenticatedSessionController::class, 'store'])->middlewa
 
 Route::middleware('auth')->group(function () {
     Route::get('dashboard', function () {
+        $pengukuranTerakhir = auth()->user()->pengukuran()->latest('waktu_ukur')->first();
         $hariIni = now()->toDateString();
 
         $obatHariIni = auth()->user()->obat()
@@ -28,8 +30,10 @@ Route::middleware('auth')->group(function () {
             })
             ->get();
 
-        return view('dashboard', compact('obatHariIni'));
+        return view('dashboard', compact('obatHariIni', 'pengukuranTerakhir'));
     })->name('dashboard');
+
+    Route::resource('pengukuran', PengukuranController::class)->except(['show']);
 
     Route::resource('obat', ObatController::class)->except(['show']);
 
